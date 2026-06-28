@@ -1,0 +1,57 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  - repo: https://github.com/psf/black
+    rev: 87928e6d6761a4a6d22250e1fee5601b3998086e # 26.5.1
+    hooks:
+      - id: black
+        args: [--config=./pyproject.toml]
+      - id: black-jupyter
+        args: [--config=./pyproject.toml]
+        entry: black
+        require_serial: true
+        types_or: [python, pyi, jupyter]
+        additional_dependencies: [".[jupyter]"]
+
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.3.0
+    hooks:
+      - id: flake8
+        args: [--toml-config=./pyproject.toml]
+        additional_dependencies:
+          - Flake8-pyproject
+
+  - repo: https://github.com/PyCQA/isort
+    rev: a333737ed43df02b18e6c95477ea1b285b3de15a # 8.0.1
+    hooks:
+      - id: isort
+        args: [--settings-file=./pyproject.toml]
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.1.0
+    hooks:
+      - id: mypy
+        # empty args needed in order to match mypy cli behavior
+        args: [--config-file=./pyproject.toml]
+        additional_dependencies:
+          - types-mock
+          - types-setuptools
+          - types-docutils
+          - pandas-stubs
+          - types-tqdm
+          - types-requests
+
+  - repo: https://github.com/PyCQA/doc8
+    rev: v2.0.0
+    hooks:
+      - id: doc8
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
