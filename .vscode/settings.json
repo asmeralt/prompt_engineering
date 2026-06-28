@@ -1,0 +1,49 @@
+{
+  "python-envs.defaultEnvManager": "ms-python.python:poetry",
+  "python-envs.defaultPackageManager": "ms-python.python:poetry",
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.pylance": "explicit",
+      "source.organizeImports": "explicit",
+    }
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.formatOnSave": true,
+  },
+  "[toml]": {
+    "editor.defaultFoldingRangeProvider": "tamasfe.even-better-toml",
+    "editor.formatOnSave": true,
+  },
+  "[yaml]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.autoIndent": "keep",
+    "diffEditor.ignoreTrimWhitespace": false,
+    "editor.defaultFormatter": "redhat.vscode-yaml",
+    "editor.defaultColorDecorators": "never",
+    "editor.quickSuggestions": {
+      "strings": true,
+      "other": true,
+      "comments": false
+    },
+  },
+  "[notebook]": {
+    "editor.defaultFormatter": "ms-python.black-formatter"
+  },
+  "black-formatter.args": [
+    "--config=./pyproject.toml"
+  ],
+  "flake8.args": [
+    "--toml-config=./pyproject.toml"
+  ],
+  "mypy-type-checker.args": [
+    "--config-file=./pyproject.toml"
+  ],
+  "black-formatter.importStrategy": "fromEnvironment",
+  "flake8.importStrategy": "fromEnvironment",
+  "mypy-type-checker.importStrategy": "fromEnvironment",
+  "isort.importStrategy": "fromEnvironment",
+}

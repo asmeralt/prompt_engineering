@@ -1,0 +1,15 @@
+{
+    "recommendations": [
+        "ms-python.black-formatter",
+        "ms-python.mypy-type-checker",
+        "ms-python.python",
+        "ms-python.debugpy",
+        "ms-python.vscode-python-envs",
+        "njpwerner.autodocstring",
+        "tamasfe.even-better-toml",
+        "redhat.vscode-yaml",
+        "ms-python.flake8",
+        "ms-python.vscode-pylance",
+        "ms-python.isort"
+    ]
+}
